@@ -28,8 +28,10 @@ if __name__ == "__main__":
             break
         if opt in ["-m", "--multiline"]:
             flags |= re.MULTILINE
-        elif opt == ["-s", "--dotall"]:
+        elif opt in ["-s", "--dotall"]:
             flags |= re.DOTALL
+        elif opt in ["-i", "--ignorecase"]:
+            flags |= re.IGNORECASE
         elif opt == "--add":
             add = True
         elif opt == "--ours":
@@ -50,6 +52,7 @@ if __name__ == "__main__":
 
     needle_rec = re.compile(needle, flags=flags)
     files = args
+    assert files
 
     for fn in files:
         try:
